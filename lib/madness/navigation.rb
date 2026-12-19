@@ -13,10 +13,11 @@ module Madness
     end
 
     def links
-      @links ||= if config.sort_order == 'mixed'
-        directory.list.nat_sort(by: :href)
+      @links ||= if tree?
+        tree
+        @current_links || []
       else
-        directory.list
+        sorted_links(directory.list)
       end
     end
 
@@ -25,7 +26,7 @@ module Madness
     end
 
     def tree
-      @tree ||= sort_tree(root_directory.tree)
+      @tree ||= build_tree(root_directory.tree, docroot)
     end
 
     def current_path
@@ -50,10 +51,15 @@ module Madness
       @root_directory ||= Directory.new(docroot)
     end
 
-    def sort_tree(items)
-      sorted = config.sort_order == 'mixed' ? items.nat_sort(by: :href) : items
+    def sorted_links(items)
+      config.sort_order == 'mixed' ? items.nat_sort(by: :href) : items
+    end
+
+    def build_tree(items, path)
+      sorted = sorted_links(items)
+      @current_links = sorted if path == dir
       sorted.each do |item|
-        item.children = sort_tree(item.children) if item.dir? && item.children
+        item.children = build_tree(item.children, item.path) if item.dir?
       end
       sorted
     end
