@@ -1,6 +1,13 @@
 Changelog
 ========================================
 
+v1.3.2 - 2026-12-19
+----------------------------------------
+
+- Hide empty directory branches when `nav_tree` is enabled [`abe4d46`](https://github.com/DannyBen/madness/commit/abe4d46)
+- Compare [`v1.3.1..v1.3.2`](https://github.com/dannyben/madness/compare/v1.3.1..v1.3.2)
+
+
 v1.3.1 - 2026-07-18
 ----------------------------------------
 
