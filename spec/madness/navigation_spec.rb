@@ -7,6 +7,30 @@ describe Navigation do
   end
 
   describe '#links' do
+    context 'with directories containing no visible files' do
+      before { config.path = 'spec/fixtures/nav-tree' }
+
+      it 'keeps them in regular navigation' do
+        expect(subject.links.map(&:label)).to eq %w[Covered Manual Projects]
+      end
+
+      it 'prunes empty branches but keeps cover pages in tree navigation' do
+        config.nav_tree = true
+
+        expect(subject.tree.map(&:label)).to eq %w[Covered Manual]
+        expect(subject.links).to eq subject.tree
+      end
+
+      it 'keeps the path to deeply nested exposed files' do
+        config.nav_tree = true
+        config.expose_extensions = 'txt'
+        nav = described_class.new "#{docroot}/Projects"
+
+        expect(nav.links.map(&:label)).to eq ['Output']
+        expect(nav.links.first.children.map(&:label)).to eq ['report.txt']
+      end
+    end
+
     it 'returns an array of links' do
       expect(subject.links).to be_an Array
     end

@@ -1,5 +1,5 @@
 module Madness
-  # Represents a directory with markdown file sand subflders.
+  # Represents a directory with Markdown files and subfolders.
   class Directory
     include ServerHelper
 
@@ -17,10 +17,18 @@ module Madness
     end
 
     def tree
-      @tree ||= list.map do |item|
-        item.children = self.class.new(item.path).tree if item.dir?
-        item
+      @tree ||= list.select do |item|
+        next true if item.file?
+
+        folder = self.class.new(item.path)
+        item.children = folder.tree
+        item.children.any? || folder.cover_page
       end
+    end
+
+    def cover_page
+      candidates = ["#{dir}.md", "#{dir}/index.md", "#{dir}/README.md", "#{dir}/readme.md"]
+      candidates.find { |path| File.file? path }
     end
 
   private

@@ -242,6 +242,11 @@ the sidebar as a recursive tree of the entire documentation root, enable the
 nav_tree: true
 ```
 
+With this option enabled, both the sidebar and in-page directory listings
+hide folders that have no visible content anywhere in their subtree.
+Markdown pages, including cover pages, and files listed by
+`expose_extensions` keep their parent folders visible.
+
 ### Images and Static Files
 
 You can put images and other asset files anywhere in your documentation

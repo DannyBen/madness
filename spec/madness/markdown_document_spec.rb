@@ -20,6 +20,15 @@ describe MarkdownDocument do
       expect(subject.to_html).to match_approval('render/all-disabled')
     end
 
+    context 'when Mermaid and highlighting are disabled' do
+      let(:markdown) { "```mermaid\nA-->B\n```" }
+
+      it 'renders diagrams as ordinary code blocks' do
+        config.mermaid = false
+        expect(subject.to_html).to have_tag 'pre code.mermaid', text: /A-->B/
+      end
+    end
+
     context 'when there are headings with diacritics' do
       let(:file) { 'Diacritics' }
 
